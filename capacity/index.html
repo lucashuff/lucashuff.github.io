@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact Quantum Capacity of the Qubit Depolarizing Channel at Low Noise · Lucas Huff</title>
+<meta name="description" content="The hashing rate gives the exact quantum capacity of the qubit depolarizing channel for total Pauli error through 1/200, even for codes of arbitrary length.">
+<link rel="canonical" href="https://lucashuff.org/capacity/">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:title" content="Exact Quantum Capacity of the Qubit Depolarizing Channel at Low Noise · Lucas Huff">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lucashuff.org/capacity/">
+<meta property="og:description" content="The hashing rate gives the exact quantum capacity of the qubit depolarizing channel for total Pauli error through 1/200, even for codes of arbitrary length.">
+<meta name="citation_title" content="Exact Quantum Capacity of the Qubit Depolarizing Channel at Low Noise">
+<meta name="citation_author" content="Huff, Lucas">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_pdf_url" content="https://lucashuff.org/capacity/UnitaryCapacity-v1.0.1.pdf">
+<link rel="icon" type="image/svg+xml" href="../art/mark.svg">
+<script defer src="../citation.js"></script>
+</head>
+<body class="capacity">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="../index.html"><img src="../art/mark.svg" alt="" width="40" height="40">Lucas Huff</a>
+  <nav aria-label="Main">
+    <a href="../index.html#papers">Preprints</a>
+    <a href="../contact/index.html">Contact</a>
+    <a href="https://github.com/lucashuff/dscdl-quantum">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main" class="paper">
+  <article>
+    <p class="label"><img width="66" height="30" class="motif" src="../art/capacity.svg" alt="">Quantum channels &nbsp;·&nbsp; Preprint</p>
+    <h1>Exact Quantum Capacity of the Qubit Depolarizing Channel at Low Noise</h1>
+    <p class="meta">Lucas Huff &nbsp;·&nbsp; <time datetime="2026-12-14">14 December 2026</time> &nbsp;·&nbsp; v1.0.1</p>
+    <div class="links">
+      <a class="primary" href="UnitaryCapacity-v1.0.1.pdf">Read PDF · 47 pages</a>
+      <a href="#guide">Proof guide</a>
+      <a href="#lean">Check in Lean</a>
+      <a href="#cite">Cite</a>
+    </div>
+    <p class="dek">When the total Pauli error probability is at most 0.5%, the hashing rate gives the exact unassisted capacity in qubits per use. Entangling inputs across an arbitrarily long block cannot improve that rate.</p>
+    <div class="result">
+      <div class="formula"><span><i>Q</i>(<i>p</i>) = 1 − <i>h</i><sub>2</sub>(<i>p</i>) − <i>p</i> log<sub>2</sub> 3</span><span>0 ≤ <i>p</i> ≤ 1/200</span></div>
+      <p>Here <i>h</i><sub>2</sub> is binary entropy and <i>p</i> is the total probability of a Pauli error. The endpoint corresponds to a replacement probability of 1/150.</p>
+    </div>
+    <p><a href="https://arxiv.org/abs/1705.04335">Leditzky, Leung and Smith</a> bounded the possible gain over the one-use rate at low noise. This paper shows that the gain is exactly zero on the stated interval. The argument leaves the capacity at higher noise and the zero-capacity threshold open.</p>
+    <details class="abstract">
+      <summary>Full abstract</summary>
+      <p>We determine the unassisted quantum capacity of the qubit depolarizing channel for total Pauli error 0 ≤ <i>p</i> ≤ 1/200. It is 1 − <i>h</i><sub>2</sub>(<i>p</i>) − <i>p</i> log<sub>2</sub> 3 qubits per use, where <i>h</i><sub>2</sub> is binary entropy. More generally, the hashing bound is exact for qubit Pauli channels with each nonidentity error probability at most 1/600.</p>
+      <p>In every dimension <i>d</i> ≥ 2, the quantum capacity of a channel at half-diamond distance at most 10<sup>−10</sup><i>d</i><sup>−14</sup> from a unitary conjugation equals its maximum coherent information at one use. These capacities add on arbitrary finite products of the two families. The unique maximizing input is the product of the local maximizers.</p>
+      <p>The proof compares the receiver and the environment at a single reference state and extends the comparison to entangled inputs of arbitrary block length. At any fixed rate above capacity, entanglement fidelity decays exponentially for all encoders and decoders.</p>
+    </details>
+    <section id="guide" aria-labelledby="guide-title">
+      <p class="kicker">Reading guide</p>
+      <h2 id="guide-title">How to read the depolarizing case</h2>
+      <ol class="path" role="list">
+        <li>
+          <span class="stop" aria-hidden="true">01</span>
+          <div class="station">
+            <a class="page" href="UnitaryCapacity-v1.0.1.pdf#page=2"><span>Section 1.2 · Theorem 2</span><span class="folio">PDF · p. 2 <span aria-hidden="true">↗</span></span></a>
+            <h3>Where does 1/200 come from?</h3>
+            <p>The three Pauli errors split the total probability <i>p</i> equally. Each occurs with probability <i>p</i>/3, so the limit of 1/600 per error gives <i>p</i> ≤ 1/200.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">02</span>
+          <div class="station">
+            <a class="page" href="UnitaryCapacity-v1.0.1.pdf#page=3"><span>Section 1.3</span><span class="folio">PDF · p. 3 <span aria-hidden="true">↗</span></span></a>
+            <h3>Choose one reference state</h3>
+            <p>Start with a maximally mixed state on each qubit. The gap to the proposed rate becomes a difference of two relative entropies, one for the receiver and one for the environment.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">03</span>
+          <div class="station">
+            <a class="page" href="UnitaryCapacity-v1.0.1.pdf#page=10"><span>Section 4 · Theorem 8</span><span class="folio">PDF · p. 10 <span aria-hidden="true">↗</span></span></a>
+            <h3>Compare the two outputs</h3>
+            <p>Can the receiver distinguish an input from the reference at least as well as the environment can? A finite test gives a sufficient condition for every block length.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">04</span>
+          <div class="station">
+            <a class="page" href="UnitaryCapacity-v1.0.1.pdf#page=16"><span>Section 6</span><span class="folio">PDF · p. 16 <span aria-hidden="true">↗</span></span></a>
+            <h3>Check the whole noise interval</h3>
+            <p>For qubit Pauli channels, the test reduces to matrix inequalities. <a href="UnitaryCapacity-v1.0.1.pdf#page=28">Appendix&nbsp;B</a> gives the rational data and exact integer checks.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">05</span>
+          <div class="station">
+            <a class="page" href="UnitaryCapacity-v1.0.1.pdf#page=19"><span>Section 7</span><span class="folio">PDF · p. 19 <span aria-hidden="true">↗</span></span></a>
+            <h3>Turn the bound into a rate</h3>
+            <p>Product inputs attain the bound on coherent information. The coding argument shows that the rate is achievable, and the converse rules out any higher rate.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <div class="resources">
+      <section id="lean" aria-labelledby="lean-title">
+        <div class="lean-heading">
+          <h2 id="lean-title">Check the proof in Lean</h2>
+          <span class="turnstile" aria-hidden="true">⊢</span>
+        </div>
+        <ul class="theorems" role="list">
+          <li><span>Equal Pauli error probabilities</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/UnitaryCapacity-v1.0.1/UnitaryCapacity/lean/UnitaryCapacity/Depolarizing.lean#L18"><code>capacity_total</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Pauli channels in the stated range</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/UnitaryCapacity-v1.0.1/UnitaryCapacity/lean/UnitaryCapacity/PauliOperational.lean#L33"><code>exact_capacity</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Conversion between noise conventions</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/UnitaryCapacity-v1.0.1/UnitaryCapacity/lean/UnitaryCapacity/Depolarizing.lean#L29"><code>replacement</code> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="reports"><a href="https://github.com/lucashuff/dscdl-quantum/blob/UnitaryCapacity-v1.0.1/UnitaryCapacity/verification/REPORT.md">Build and axiom report</a> <span>· 2,000 named declarations</span></p>
+        <div class="manuals">
+          <a href="https://github.com/lucashuff/dscdl-quantum/blob/UnitaryCapacity-v1.0.1/UnitaryCapacity/CORRESPONDENCE.md">Theorem guide</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/blob/UnitaryCapacity-v1.0.1/UnitaryCapacity/verification/KERNELS.md">Replay guide</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/UnitaryCapacity-v1.0.1">Signed release v1.0.1</a>
+        </div>
+        <details class="rebuild">
+          <summary>Run the checks locally <span class="version">Lean 4.35.0</span></summary>
+          <p>Extract <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/UnitaryCapacity-v1.0.1/UnitaryCapacity-v1.0.1.zip">UnitaryCapacity-v1.0.1.zip</a>. With Git and Lean 4.35.0 installed, start in the UnitaryCapacity directory. The first build downloads the pinned dependencies.</p>
+          <pre><code>cd lean
+lake build
+lake env lean Audit.lean</code></pre>
+          <p>The <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/UnitaryCapacity-v1.0.1/UnitaryCapacity-v1.0.1.zip.sha256">SHA-256 checksum</a> and <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/UnitaryCapacity-v1.0.1/UnitaryCapacity-v1.0.1.zip.ots">OpenTimestamps receipt</a> apply to this ZIP. GitHub’s automatic source archives have different hashes.</p>
+        </details>
+      </section>
+      <section id="cite" aria-label="Citation">
+        <div class="cite-actions">
+          <button type="button" id="copy-citation" hidden><span class="copy-icon" aria-hidden="true"></span><span id="copy-label">Copy this citation</span></button>
+          <a href="UnitaryCapacity-v1.0.1.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
+        <p role="status" id="copy-status"></p>
+        <textarea id="citation" readonly rows="4" aria-label="Plain text citation">Huff, Lucas. “Exact Quantum Capacity of the Qubit Depolarizing Channel at Low Noise.” Preprint, 14 December 2026, version 1.0.1. https://github.com/lucashuff/dscdl-quantum/releases/tag/UnitaryCapacity-v1.0.1</textarea>
+      </section>
+      <details class="disclosure">
+        <summary><span class="statement-icon" aria-hidden="true"></span>Author contributions and AI use</summary>
+        <p>Lucas Huff directed the research. OpenAI models, including GPT-6.3 Astra, were used in mathematical discovery, proof development, Lean formalization, computational verification and manuscript preparation. The accompanying verification report specifies the scope of the machine-checked results.</p>
+        <p><a href="https://github.com/lucashuff/dscdl-quantum/blob/UnitaryCapacity-v1.0.1/UnitaryCapacity/DISCLOSURE.md">Full statement on GitHub <span aria-hidden="true">↗</span></a></p>
+      </details>
+      <p class="rights">Manuscript and original figures licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br>
+        <a href="https://github.com/lucashuff/dscdl-quantum/blob/UnitaryCapacity-v1.0.1/UnitaryCapacity/NOTICE.md">Package notices</a> · <a href="bitstream-vera-license.txt">Font license</a></p>
+    </div>
+    <a class="back" href="../index.html#papers">← All preprints</a>
+  </article>
+</main>
+<footer>
+  <a href="https://github.com/lucashuff">Lucas Huff</a>
+  <a href="#main">Back to top ↑</a>
+</footer>
+</body>
+</html>

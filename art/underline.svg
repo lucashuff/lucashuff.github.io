@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 22" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="spectrum">
+      <stop stop-color="#254fab"/>
+      <stop offset=".19" stop-color="#297eb4"/>
+      <stop offset=".37" stop-color="#008d82"/>
+      <stop offset=".50" stop-color="#44947c"/>
+      <stop offset=".62" stop-color="#d39d4f"/>
+      <stop offset=".76" stop-color="#eb592f"/>
+      <stop offset=".90" stop-color="#c94669"/>
+      <stop offset="1" stop-color="#704a96"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#spectrum)" d="M1 1C64 5 120 17 197 12C237 9 263 4 279 10C280 10.4 280 11.3 278 11.3C258 9.7 235 15 198 18C118 24 55 10 1 2.5Q-1 1 1 1Z"/>
+</svg>

@@ -1,18 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucas Huff</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Huff · Mathematics</title>
+<meta name="description" content="Lucas Huff studies algebraic geometry and its applications to physics and dynamical systems. Read his preprints, proof guides and Lean formalizations.">
+<link rel="canonical" href="https://lucashuff.org/">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Lucas Huff · Mathematics">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucashuff.org/">
+<meta property="og:description" content="Lucas Huff studies algebraic geometry and its applications to physics and dynamical systems. Read his preprints, proof guides and Lean formalizations.">
+<link rel="icon" type="image/svg+xml" href="art/mark.svg">
 </head>
-<body>
-  <h1>Lucas Huff</h1>
-  <p>Mathematics</p>
+<body class="home">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="index.html"><img src="art/mark.svg" alt="" width="40" height="40">Mathematics</a>
+  <nav aria-label="Main">
+    <a href="index.html#papers">Preprints</a>
+    <a href="contact/index.html">Contact</a>
+    <a href="https://github.com/lucashuff/dscdl-quantum">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+  <section class="intro" aria-labelledby="name">
+    <div class="profile">
+      <h1 id="name">Lucas <em>Huff</em></h1>
+      <p>I study algebraic geometry and am interested in applications to physics and dynamical systems. Each paper below is accompanied by a reading guide and proofs in Lean&nbsp;4.</p>
+    </div>
+    <img class="study" src="art/orbit.svg" alt="" width="530" height="320">
+  </section>
 
-  <h2>Research</h2>
-  <p>Research materials forthcoming.</p>
-
-  <h2>Contact</h2>
-  <p>Contact information forthcoming.</p>
+  <section id="papers" aria-labelledby="research">
+    <div class="rule"><h2 id="research">Research preprints</h2><a href="https://github.com/lucashuff/dscdl-quantum/releases">All releases <span aria-hidden="true">↗</span></a></div>
+    <article class="item capacity">
+      <div class="byline"><img class="motif" width="76" height="34" src="art/capacity.svg" alt=""><span>Quantum channels</span><time datetime="2026-12-14">14 December 2026</time></div>
+      <div>
+        <h3><a href="capacity/index.html">Exact Quantum Capacity of the Qubit Depolarizing Channel at Low Noise</a></h3>
+        <p>Can a longer code transmit more quantum information per use? When the total Pauli error probability is at most 1/200 (0.5%), no code of any length beats the hashing rate.</p>
+        <div class="links">
+          <a href="capacity/index.html">Proof guide <span aria-hidden="true">→</span></a>
+          <a href="capacity/UnitaryCapacity-v1.0.1.pdf">PDF · 47 pages</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/tree/UnitaryCapacity-v1.0.1/UnitaryCapacity/lean">Lean source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="item pptgame">
+      <div class="byline"><img class="motif" width="76" height="34" src="art/pptgame.svg" alt=""><span>Nonlocal games</span><time datetime="2026-12-14">14 December 2026</time></div>
+      <div>
+        <h3><a href="pptgame/index.html">Quantum Pseudo-Telepathy with Bound Entanglement</a></h3>
+        <p>Two players each choose a position from a list. They win if their choices differ. An optimal classical strategy loses on exactly one pair of lists. With bound entanglement, the players can avoid even that last loss.</p>
+        <div class="links">
+          <a href="pptgame/index.html">Proof guide <span aria-hidden="true">→</span></a>
+          <a href="pptgame/PPTGame-v1.0.1.pdf">PDF · 21 pages</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/tree/PPTGame-v1.0.1/PPTGame/lean">Lean source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="contact" id="contact" aria-labelledby="reach">
+    <h2 id="reach"><a href="contact/index.html">Contact <span aria-hidden="true">→</span></a></h2>
+    <p>I welcome questions, corrections and independent checks of the proofs.</p>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/lucashuff">Lucas Huff</a>
+  <a href="#main">Back to top ↑</a>
+</footer>
 </body>
 </html>

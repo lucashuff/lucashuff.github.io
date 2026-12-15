@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Pseudo-Telepathy with Bound Entanglement · Lucas Huff</title>
+<meta name="description" content="A two-player game in which bound entanglement gives perfect play and every classical strategy has a positive probability of loss.">
+<link rel="canonical" href="https://lucashuff.org/pptgame/">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:title" content="Quantum Pseudo-Telepathy with Bound Entanglement · Lucas Huff">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lucashuff.org/pptgame/">
+<meta property="og:description" content="A two-player game in which bound entanglement gives perfect play and every classical strategy has a positive probability of loss.">
+<meta name="citation_title" content="Quantum Pseudo-Telepathy with Bound Entanglement">
+<meta name="citation_author" content="Huff, Lucas">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_pdf_url" content="https://lucashuff.org/pptgame/PPTGame-v1.0.1.pdf">
+<link rel="icon" type="image/svg+xml" href="../art/mark.svg">
+<script defer src="../citation.js"></script>
+</head>
+<body class="pptgame">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="../index.html"><img src="../art/mark.svg" alt="" width="40" height="40">Lucas Huff</a>
+  <nav aria-label="Main">
+    <a href="../index.html#papers">Preprints</a>
+    <a href="../contact/index.html">Contact</a>
+    <a href="https://github.com/lucashuff/dscdl-quantum">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main" class="paper">
+  <article>
+    <p class="label"><img width="66" height="30" class="motif" src="../art/pptgame.svg" alt="">Nonlocal games &nbsp;·&nbsp; Preprint</p>
+    <h1>Quantum Pseudo-Telepathy with Bound Entanglement</h1>
+    <p class="meta">Lucas Huff &nbsp;·&nbsp; <time datetime="2026-12-14">14 December 2026</time> &nbsp;·&nbsp; v1.0.1</p>
+    <div class="links">
+      <a class="primary" href="PPTGame-v1.0.1.pdf">Read PDF · 21 pages</a>
+      <a href="#guide">Proof guide</a>
+      <a href="#lean">Check in Lean</a>
+      <a href="#cite">Cite</a>
+    </div>
+    <p class="dek">Each player sees a list and chooses a position without communicating. The players win if their choices differ. A classical strategy can confine every loss to a single pair of lists. Bound entanglement eliminates that last loss.</p>
+    <div class="result">
+      <div class="formula"><span><i>ω</i><sub>classical</sub> = 1 − 1/<i>N</i><sup>2</sup></span><span><i>ω</i><sub>quantum</sub> = 1</span></div>
+      <p>These are the best winning probabilities for independent uniform questions, with <i>N</i> lists per player. The strategy uses 964 copies of the two-qutrit Tiles state. The minimum number of copies remains open.</p>
+    </div>
+    <p><a href="https://arxiv.org/abs/1405.4502">Vértesi and Brunner</a> showed that bound entanglement can violate a Bell inequality. Here the players win with certainty on every question pair. The difference in average score is tiny, about 3.05 × 10<sup>−9823</sup>. What changes is whether any loss is possible.</p>
+    <details class="abstract">
+      <summary>Full abstract</summary>
+      <p>We construct a finite two-player nonlocal game in which bound entanglement permits perfect play. Two players sharing 964 copies of the two-qutrit Tiles state win on every question pair with probability one, without communication or filtering. Every classical strategy loses with positive probability, even with shared randomness.</p>
+      <p>Each player receives a list and selects one position on it. The players win if their selections differ. With independent uniform questions, the optimal classical winning probability is 1 − <i>N</i><sup>−2</sup>, where <i>N</i> is the number of lists per player.</p>
+      <p>We arrange the copies in blocks of four so that a collision would require a product outcome of probability zero. A bound on two inverse frame operators yields explicit local measurements with rational entries. Lean proofs establish the separation, the optimal classical value and a bound on singlet overlap after local filtering.</p>
+    </details>
+    <section id="guide" aria-labelledby="guide-title">
+      <p class="kicker">Reading guide</p>
+      <h2 id="guide-title">Why perfect play is possible</h2>
+      <ol class="path" role="list">
+        <li>
+          <span class="stop" aria-hidden="true">01</span>
+          <div class="station">
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=2"><span>Section 2.2</span><span class="folio">PDF · p. 2 <span aria-hidden="true">↗</span></span></a>
+            <h3>Find the unavoidable collision</h3>
+            <p>Fix a deterministic strategy. Mark every position Bob might pick. Alice has a list made entirely of marked positions. Whatever she chooses, some list makes Bob choose it too.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">02</span>
+          <div class="station">
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=3"><span>Section 2.3</span><span class="folio">PDF · p. 3 <span aria-hidden="true">↗</span></span></a>
+            <h3>Get down to a single loss</h3>
+            <p>The players can agree on answers that lose on exactly one pair of lists. They can even choose in advance which of Alice’s lists will appear in that pair.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">03</span>
+          <div class="station">
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=6"><span>Section 3.2 · Lemma 5</span><span class="folio">PDF · p. 6 <span aria-hidden="true">↗</span></span></a>
+            <h3>See why four copies matter</h3>
+            <p>Group the 964 Tiles states into 241 blocks of four. If the players pick the same position, one block would have to produce an outcome of probability zero.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">04</span>
+          <div class="station">
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=8"><span>Section 5</span><span class="folio">PDF · p. 8 <span aria-hidden="true">↗</span></span></a>
+            <h3>Make sure both players answer</h3>
+            <p>Each player’s measurement effects sum to the identity, so both players always give an answer. The four-copy argument gives every collision probability zero.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">05</span>
+          <div class="station">
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=11"><span>Section 6.3</span><span class="folio">PDF · p. 11 <span aria-hidden="true">↗</span></span></a>
+            <h3>Connect the bound to distillation</h3>
+            <p>Lean bounds the singlet overlap after local filtering. The paper gives the separate argument that applies this bound to distillation protocols.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <div class="resources">
+      <section id="lean" aria-labelledby="lean-title">
+        <div class="lean-heading">
+          <h2 id="lean-title">Check the proof in Lean</h2>
+          <span class="turnstile" aria-hidden="true">⊢</span>
+        </div>
+        <ul class="theorems" role="list">
+          <li><span>Perfect play and the classical bound</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/lean/PPTGame.lean#L2067"><code>selection_bound_entanglement</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Optimal classical strategy</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/lean/PPTGame.lean#L2235"><code>exact_classical</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Removing a single question</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/lean/PPTGame.lean#L2265"><code>deletion</code> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="reports"><a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/reports/VERIFICATION.md">Build and axiom report</a> <span>· 367 named declarations</span></p>
+        <div class="manuals">
+          <a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/reports/CORRESPONDENCE.md">Theorem guide</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/reports/SEMANTICS.md">Interpretation guide</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/PPTGame-v1.0.1">Signed release v1.0.1</a>
+        </div>
+        <details class="rebuild">
+          <summary>Run the checks locally <span class="version">Lean 4.35.0</span></summary>
+          <p>Extract <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/PPTGame-v1.0.1/PPTGame-v1.0.1.zip">PPTGame-v1.0.1.zip</a>. With Git and Lean 4.35.0 installed, start in the PPTGame directory. The first build downloads the pinned dependencies.</p>
+          <pre><code>cd lean
+lake build
+lake env lean Audit.lean</code></pre>
+          <p>The <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/PPTGame-v1.0.1/PPTGame-v1.0.1.zip.sha256">SHA-256 checksum</a> and <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/PPTGame-v1.0.1/PPTGame-v1.0.1.zip.ots">OpenTimestamps receipt</a> apply to this ZIP. GitHub’s automatic source archives have different hashes.</p>
+        </details>
+      </section>
+      <section id="cite" aria-label="Citation">
+        <div class="cite-actions">
+          <button type="button" id="copy-citation" hidden><span class="copy-icon" aria-hidden="true"></span><span id="copy-label">Copy this citation</span></button>
+          <a href="PPTGame-v1.0.1.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
+        <p role="status" id="copy-status"></p>
+        <textarea id="citation" readonly rows="4" aria-label="Plain text citation">Huff, Lucas. “Quantum Pseudo-Telepathy with Bound Entanglement.” Preprint, 14 December 2026, version 1.0.1. https://github.com/lucashuff/dscdl-quantum/releases/tag/PPTGame-v1.0.1</textarea>
+      </section>
+      <details class="disclosure">
+        <summary><span class="statement-icon" aria-hidden="true"></span>Author contributions and AI use</summary>
+        <p>Lucas Huff directed the research. OpenAI models, including GPT-6.3 Astra, were used in mathematical discovery, proof development, Lean formalization, computational verification and manuscript preparation. The accompanying verification report specifies the scope of the machine-checked results.</p>
+        <p><a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/reports/CONTRIBUTIONS.md">Full statement on GitHub <span aria-hidden="true">↗</span></a></p>
+      </details>
+      <p class="rights">Manuscript and original figures licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br>
+        <a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/NOTICE.md">Package notices</a> · <a href="bitstream-vera-license.txt">Font license</a></p>
+    </div>
+    <a class="back" href="../index.html#papers">← All preprints</a>
+  </article>
+</main>
+<footer>
+  <a href="https://github.com/lucashuff">Lucas Huff</a>
+  <a href="#main">Back to top ↑</a>
+</footer>
+</body>
+</html>
