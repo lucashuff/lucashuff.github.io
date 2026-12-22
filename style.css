@@ -177,6 +177,13 @@ nav a[aria-current] { color:var(--teal); text-decoration: underline; text-decora
 }
 
 /* A continuous thread through the five stops in each paper. */
+.activation { --accent: #006963; --end: #59449a; }
+.activation .path { --line: #07857b; }
+.activation .path li:nth-child(2) { --line: #187f90; }
+.activation .path li:nth-child(3) { --line: #2e73a1; }
+.activation .path li:nth-child(4) { --line: #505ca5; }
+.activation .theorems code { overflow-wrap: anywhere; }
+.activation h1, .activation h3 { overflow-wrap: anywhere; }
 .capacity { --accent: #175695; --end: #05716b; }
 .pptgame { --accent: #a63c26; --end: #912961; }
 #guide { margin: 2.75rem 0 2.6rem; }

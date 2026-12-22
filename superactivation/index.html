@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Superactivation of Gaussian Channels with the Smith–Smolin–Yard Channel · Lucas Huff</title>
+<meta name="description" content="Which Gaussian channels can transmit quantum information together with a fixed channel of zero capacity? A reading guide, two examples and the Lean proofs.">
+<link rel="canonical" href="https://lucashuff.org/superactivation/">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:title" content="Universal Superactivation of Gaussian Channels with the Smith–Smolin–Yard Channel · Lucas Huff">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lucashuff.org/superactivation/">
+<meta property="og:description" content="Which Gaussian channels can transmit quantum information together with a fixed channel of zero capacity? A reading guide, two examples and the Lean proofs.">
+<meta name="citation_title" content="Universal Superactivation of Gaussian Channels with the Smith–Smolin–Yard Channel">
+<meta name="citation_author" content="Huff, Lucas">
+<meta name="citation_publication_date" content="2026/12/16">
+<meta name="citation_pdf_url" content="https://lucashuff.org/superactivation/GaussianActivation-v1.1.0.pdf">
+<link rel="icon" type="image/svg+xml" href="../art/mark.svg">
+<script defer src="../citation.js"></script>
+</head>
+<body class="activation">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="../index.html"><img src="../art/mark.svg" alt="" width="40" height="40">Lucas Huff</a>
+  <nav aria-label="Main">
+    <a href="../index.html#papers">Preprints</a>
+    <a href="../contact/index.html">Contact</a>
+    <a href="https://github.com/lucashuff/dscdl-quantum">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main" class="paper">
+  <article>
+    <p class="label"><img width="66" height="30" class="motif" src="../art/fold.svg" alt="">Gaussian channels &nbsp;·&nbsp; Preprint</p>
+    <h1>Universal Superactivation of Gaussian Channels with the Smith–Smolin–Yard Channel</h1>
+    <p class="meta">Lucas Huff · <time datetime="2026-12-16">16 December 2026</time> · Revised <time datetime="2026-12-21">21 December 2026</time> · v1.1.0</p>
+    <div class="links">
+      <a class="primary" href="GaussianActivation-v1.1.0.pdf">Read PDF · 43 pages</a>
+      <a href="#guide">Proof guide</a>
+      <a href="#lean">Check in Lean</a>
+      <a href="#cite">Cite</a>
+    </div>
+    <p class="dek">The Smith–Smolin–Yard channel cannot transmit quantum information on its own. Pair it with an additive-noise channel or a noisy amplifier that also has zero quantum capacity. In the ranges below, the pair can transmit at a positive rate, however small the positive mean photon budget.</p>
+    <div class="result">
+      <div class="formula"><span>Additive noise &nbsp; 1 ≤ <i>y</i> &lt; 2</span><span>Amplifiers &nbsp; 1 &lt; <i>τ</i> ≤ <i>y</i> &lt; 1 + <i>τ</i></span></div>
+      <p>Here <i>τ</i> is the power gain and <i>y</i> is the noise in units where the vacuum covariance is the identity. Try (<i>τ</i>, <i>y</i>) = (1, 1) or (2, 2). These examples answer the <a href="https://qiqc-op.com/problem/op_7388956ad5c7eb27/">finite-energy question in the QIQCOP Zoo</a>.</p>
+    </div>
+    <p>What makes the same partner work in both examples? For any finite-mode Gaussian channel, the joint quantum and private capacities are positive exactly when the channel fails the positive partial transpose (PPT) test. If the channel already has positive capacity, this criterion alone says nothing about an increase in rate.</p>
+    <details class="abstract">
+      <summary>Full abstract</summary>
+      <p>In 2011 Smith, Smolin and Yard paired a two-mode Gaussian channel with a link of 50% transmissivity. Each channel has zero quantum capacity, yet together they can transmit quantum information. We determine which finite-mode Gaussian partners allow transmission with that same two-mode channel. At every positive mean photon budget, the product has positive unassisted quantum capacity if and only if the partner fails the positive partial transpose (PPT) test. The same criterion holds for unassisted private capacity. </p><p>In particular, we obtain superactivation for additive noise and amplification, disproving a conjecture of Lim, Takagi, Adesso and Lee. For these examples every Gaussian input has nonpositive coherent information, even across arbitrarily many uses. Our construction uses non-Gaussian superpositions. </p><p>We also show that every Gaussian PPT channel has zero unassisted private capacity. For Gaussian PPT states, the one-way distillable secret key vanishes in either direction, even with arbitrary local operations.</p>
+    </details>
+    <section id="guide" aria-labelledby="guide-title">
+      <p class="kicker">Reading guide</p>
+      <h2 id="guide-title">How two zero-capacity channels transmit together</h2>
+      <ol class="path" role="list">
+        <li>
+          <span class="stop" aria-hidden="true">01</span>
+          <div class="station">
+            <a class="page" href="GaussianActivation-v1.1.0.pdf#page=2"><span>Sections 1.1–1.2</span><span class="folio">PDF · p. 2 <span aria-hidden="true">↗</span></span></a>
+            <h3>Start with two channels that each fail alone</h3>
+            <p>The optical channels stay Gaussian. The sender uses a superposition of different excitation levels. This distinction explains how a search confined to Gaussian inputs could miss the effect.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">02</span>
+          <div class="station">
+            <a class="page" href="GaussianActivation-v1.1.0.pdf#page=4"><span>Corollary 4</span><span class="folio">PDF · p. 4 <span aria-hidden="true">↗</span></span></a>
+            <h3>Check the two examples</h3>
+            <p>Read the table by setting the gain to one for additive noise and to two for the amplifier. In each example the individual capacities vanish. The joint capacity is positive at every positive budget, so taking the supremum over finite budgets preserves the separation.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">03</span>
+          <div class="station">
+            <a class="page" href="GaussianActivation-v1.1.0.pdf#page=13"><span>Sections 5–7</span><span class="folio">PDF · p. 13 <span aria-hidden="true">↗</span></span></a>
+            <h3>Make adjacent terms cancel</h3>
+            <p>Group many copies by how often the second input appears. Give each group a different displacement on the helper channel. The coefficients make neighboring terms cancel when the receiver’s adjoint acts.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">04</span>
+          <div class="station">
+            <a class="page" href="GaussianActivation-v1.1.0.pdf#page=18"><span>Section 9</span><span class="folio">PDF · p. 18 <span aria-hidden="true">↗</span></span></a>
+            <h3>Turn the comparison into transmission</h3>
+            <p>The receiver test has two competing terms. Iterating the construction improves their balance until the coding criterion gives a positive rate. Padding with vacuum uses brings the average photon cost down to any positive budget.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">05</span>
+          <div class="station">
+            <a class="page" href="GaussianActivation-v1.1.0.pdf#page=33"><span>Appendix B · Theorem 7</span><span class="folio">PDF · p. 33 <span aria-hidden="true">↗</span></span></a>
+            <h3>Why Gaussian inputs miss the effect</h3>
+            <p>For the amplifier and additive-noise examples, even a Gaussian input correlated across many uses has nonpositive coherent information. The obstruction applies to every finite block length.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <div class="resources">
+      <section id="lean" aria-labelledby="lean-title">
+        <div class="lean-heading">
+          <h2 id="lean-title">Check the proof in Lean</h2>
+          <span class="turnstile" aria-hidden="true">⊢</span>
+        </div>
+        <p>Version 1.1.0 connects the finite experiments to trace-class oscillator channels. <a href="GaussianActivation-v1.1.0.pdf#page=39">Appendix D</a> explains which results Lean checks and where the paper gives alternative arguments.</p>
+        <ul class="theorems" role="list">
+          <li><span>Universal criterion</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/GaussianActivation-v1.1.0/GaussianActivation/lean/GaussianActivationFull/UniversalCapacity.lean#L133"><code>Parallel.universal_ssy</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Both superactivation examples</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/GaussianActivation-v1.1.0/GaussianActivation/lean/GaussianActivationFull/UniversalCapacity.lean#L182"><code>Parallel.zoo</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Obstruction for Gaussian inputs</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/GaussianActivation-v1.1.0/GaussianActivation/lean/GaussianActivationFull/ZooObstruction.lean#L97"><code>GaussianInputs.zoo</code> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="reports"><a href="https://github.com/lucashuff/dscdl-quantum/blob/GaussianActivation-v1.1.0/GaussianActivation/verification/REPORT.md">Build and axiom report</a> <span>· 5,437 named declarations</span></p>
+        <div class="manuals">
+          <a href="https://github.com/lucashuff/dscdl-quantum/blob/GaussianActivation-v1.1.0/GaussianActivation/CORRESPONDENCE.md">Theorem guide</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/blob/GaussianActivation-v1.1.0/GaussianActivation/README.md#rebuild-the-proof">Rebuild guide</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/GaussianActivation-v1.1.0">Signed release v1.1.0</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/GaussianActivation-v1.0.0">Original v1.0.0</a>
+        </div>
+        <details class="rebuild">
+          <summary>Run the checks locally <span class="version">Lean 4.35.0</span></summary>
+          <p>Extract <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/GaussianActivation-v1.1.0/GaussianActivation-v1.1.0.zip">GaussianActivation-v1.1.0.zip</a>. With Git and Lean 4.35.0 installed, start in the GaussianActivation directory. For a faster first build, follow the rebuild guide to fetch the pinned Mathlib cache first.</p>
+          <pre><code>cd lean
+lake build
+lake env lean Audit.lean</code></pre>
+          <p>The <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/GaussianActivation-v1.1.0/GaussianActivation-v1.1.0.zip.sha256">SHA-256 checksum</a> and <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/GaussianActivation-v1.1.0/GaussianActivation-v1.1.0.zip.ots">OpenTimestamps receipt</a> apply to this ZIP. GitHub’s automatic source archives have different hashes.</p>
+        </details>
+      </section>
+      <section id="cite" aria-label="Citation">
+        <div class="cite-actions">
+          <button type="button" id="copy-citation" hidden><span class="copy-icon" aria-hidden="true"></span><span id="copy-label">Copy this citation</span></button>
+          <a href="GaussianActivation-v1.1.0.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
+        <p role="status" id="copy-status"></p>
+        <textarea id="citation" readonly rows="4" aria-label="Plain text citation">Huff, Lucas. “Universal Superactivation of Gaussian Channels with the Smith–Smolin–Yard Channel.” Preprint, 16 December 2026, revised 21 December 2026, version 1.1.0. https://github.com/lucashuff/dscdl-quantum/releases/tag/GaussianActivation-v1.1.0</textarea>
+      </section>
+      <details class="disclosure">
+        <summary><span class="statement-icon" aria-hidden="true"></span>Author contributions and AI use</summary>
+        <p>Lucas Huff directed the research. OpenAI models, including GPT-6.3 Astra, were used in mathematical discovery, proof development, Lean formalization, computational verification and manuscript preparation. The accompanying verification report specifies the scope of the machine-checked results. I take full responsibility for the materials, results, and verification of this manuscript.</p>
+        <p><a href="https://github.com/lucashuff/dscdl-quantum/blob/GaussianActivation-v1.1.0/GaussianActivation/DISCLOSURE.md">Full statement on GitHub <span aria-hidden="true">↗</span></a></p>
+      </details>
+      <p class="rights">Manuscript licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br>
+        <a href="https://github.com/lucashuff/dscdl-quantum/blob/GaussianActivation-v1.1.0/GaussianActivation/NOTICE.md">Package notices</a></p>
+    </div>
+    <a class="back" href="../index.html#papers">← All preprints</a>
+  </article>
+</main>
+<footer>
+  <a href="https://github.com/lucashuff">Lucas Huff</a>
+  <a href="#main">Back to top ↑</a>
+</footer>
+</body>
+</html>
