@@ -25,7 +25,7 @@
   <nav aria-label="Main">
     <a href="../index.html#papers">Preprints</a>
     <a href="../contact/index.html">Contact</a>
-    <a href="https://github.com/lucashuff/dscdl-quantum">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/lucashuff/dscdl-quantum"><img src="../art/github.svg" class="res-github" alt="">GitHub</a>
   </nav>
 </header>
 <main id="main" class="paper">
@@ -35,8 +35,9 @@
     <p class="meta">Lucas Huff &nbsp;·&nbsp; <time datetime="2026-12-14">14 December 2026</time> &nbsp;·&nbsp; v1.0.1</p>
     <div class="links">
       <a class="primary" href="PPTGame-v1.0.1.pdf">Read PDF · 21 pages</a>
+      <a href="https://hexagonmath.org/2612.02235v1">Hexagon</a>
       <a href="#guide">Proof guide</a>
-      <a href="#lean">Check in Lean</a>
+      <a href="#lean">Check in <img src="../art/lean.svg" class="res-lean" alt="Lean"></a>
       <a href="#cite">Cite</a>
     </div>
     <p class="dek">Each player sees a list and chooses a position without communicating. The players win if their choices differ. A classical strategy can confine every loss to a single pair of lists. Bound entanglement eliminates that last loss.</p>
@@ -58,7 +59,7 @@
         <li>
           <span class="stop" aria-hidden="true">01</span>
           <div class="station">
-            <a class="page" href="PPTGame-v1.0.1.pdf#page=2"><span>Section 2.2</span><span class="folio">PDF · p. 2 <span aria-hidden="true">↗</span></span></a>
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=2"><span>Section 2.2</span><span class="folio">PDF · p. 2</span></a>
             <h3>Find the unavoidable collision</h3>
             <p>Fix a deterministic strategy. Mark every position Bob might pick. Alice has a list made entirely of marked positions. Whatever she chooses, some list makes Bob choose it too.</p>
           </div>
@@ -66,7 +67,7 @@
         <li>
           <span class="stop" aria-hidden="true">02</span>
           <div class="station">
-            <a class="page" href="PPTGame-v1.0.1.pdf#page=3"><span>Section 2.3</span><span class="folio">PDF · p. 3 <span aria-hidden="true">↗</span></span></a>
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=3"><span>Section 2.3</span><span class="folio">PDF · p. 3</span></a>
             <h3>Get down to a single loss</h3>
             <p>The players can agree on answers that lose on exactly one pair of lists. They can even choose in advance which of Alice’s lists will appear in that pair.</p>
           </div>
@@ -74,7 +75,7 @@
         <li>
           <span class="stop" aria-hidden="true">03</span>
           <div class="station">
-            <a class="page" href="PPTGame-v1.0.1.pdf#page=6"><span>Section 3.2 · Lemma 5</span><span class="folio">PDF · p. 6 <span aria-hidden="true">↗</span></span></a>
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=6"><span>Section 3.2 · Lemma 5</span><span class="folio">PDF · p. 6</span></a>
             <h3>See why four copies matter</h3>
             <p>Group the 964 Tiles states into 241 blocks of four. If the players pick the same position, one block would have to produce an outcome of probability zero.</p>
           </div>
@@ -82,7 +83,7 @@
         <li>
           <span class="stop" aria-hidden="true">04</span>
           <div class="station">
-            <a class="page" href="PPTGame-v1.0.1.pdf#page=8"><span>Section 5</span><span class="folio">PDF · p. 8 <span aria-hidden="true">↗</span></span></a>
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=8"><span>Section 5</span><span class="folio">PDF · p. 8</span></a>
             <h3>Make sure both players answer</h3>
             <p>Each player’s measurement effects sum to the identity, so both players always give an answer. The four-copy argument gives every collision probability zero.</p>
           </div>
@@ -90,7 +91,7 @@
         <li>
           <span class="stop" aria-hidden="true">05</span>
           <div class="station">
-            <a class="page" href="PPTGame-v1.0.1.pdf#page=11"><span>Section 6.3</span><span class="folio">PDF · p. 11 <span aria-hidden="true">↗</span></span></a>
+            <a class="page" href="PPTGame-v1.0.1.pdf#page=11"><span>Section 6.3</span><span class="folio">PDF · p. 11</span></a>
             <h3>Connect the bound to distillation</h3>
             <p>Lean bounds the singlet overlap after local filtering. The paper gives the separate argument that applies this bound to distillation protocols.</p>
           </div>
@@ -112,7 +113,7 @@
         <div class="manuals">
           <a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/reports/CORRESPONDENCE.md">Theorem guide</a>
           <a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/reports/SEMANTICS.md">Interpretation guide</a>
-          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/PPTGame-v1.0.1">Signed release v1.0.1</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/PPTGame-v1.0.1"><img src="../art/github-white.svg" class="res-github-white" alt="">Signed release v1.0.1</a>
         </div>
         <details class="rebuild">
           <summary>Run the checks locally <span class="version">Lean 4.35.0</span></summary>
@@ -134,7 +135,7 @@ lake env lean Audit.lean</code></pre>
       <details class="disclosure">
         <summary><span class="statement-icon" aria-hidden="true"></span>Author contributions and AI use</summary>
         <p>Lucas Huff directed the research. OpenAI models, including GPT-6.3 Astra, were used in mathematical discovery, proof development, Lean formalization, computational verification and manuscript preparation. The accompanying verification report specifies the scope of the machine-checked results.</p>
-        <p><a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/reports/CONTRIBUTIONS.md">Full statement on GitHub <span aria-hidden="true">↗</span></a></p>
+        <p><a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/reports/CONTRIBUTIONS.md"><img src="../art/github.svg" class="res-github" alt="">Full statement on GitHub</a></p>
       </details>
       <p class="rights">Manuscript and original figures licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br>
         <a href="https://github.com/lucashuff/dscdl-quantum/blob/PPTGame-v1.0.1/PPTGame/NOTICE.md">Package notices</a> · <a href="bitstream-vera-license.txt">Font license</a></p>
@@ -143,7 +144,7 @@ lake env lean Audit.lean</code></pre>
   </article>
 </main>
 <footer>
-  <a href="https://github.com/lucashuff">Lucas Huff</a>
+  <a href="https://github.com/lucashuff"><img src="../art/github.svg" class="res-github" alt="">Lucas Huff</a>
   <a href="#main">Back to top ↑</a>
 </footer>
 </body>

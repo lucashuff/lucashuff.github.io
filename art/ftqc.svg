@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="34" viewBox="0 0 76 34" fill="none" stroke-linecap="round">
+<path stroke="#3a34aa" stroke-width="1.23" d="M2 3.63 C11.36 3.63 10.64 14.32 20 14.32 C29.36 14.32 28.64 30.38 38 30.38 C47.36 30.38 46.64 14.32 56 14.32 C65.36 14.32 64.64 3.63 74 3.63"/>
+<path stroke="#db5658" stroke-width="1.23" d="M2 30.38 C11.36 30.38 10.64 19.68 20 19.68 C29.36 19.68 28.64 3.63 38 3.63 C47.36 3.63 46.64 19.68 56 19.68 C65.36 19.68 64.64 30.38 74 30.38"/>
+<path stroke="#5944c5" stroke-width="1.23" d="M2 8.98 C11.36 8.98 10.64 3.63 20 3.63 C29.36 3.63 28.64 19.68 38 19.68 C47.36 19.68 46.64 3.63 56 3.63 C65.36 3.63 64.64 8.98 74 8.98"/>
+<path stroke="#bd357e" stroke-width="1.23" d="M2 25.02 C11.36 25.02 10.64 30.38 20 30.38 C29.36 30.38 28.64 14.32 38 14.32 C47.36 14.32 46.64 30.38 56 30.38 C65.36 30.38 64.64 25.02 74 25.02"/>
+<path stroke="#7545c9" stroke-width="1.23" d="M2 14.32 C11.36 14.32 10.64 8.98 20 8.98 C29.36 8.98 28.64 25.02 38 25.02 C47.36 25.02 46.64 8.98 56 8.98 C65.36 8.98 64.64 14.32 74 14.32"/>
+<path stroke="#9e42b2" stroke-width="1.23" d="M2 19.68 C11.36 19.68 10.64 25.02 20 25.02 C29.36 25.02 28.64 8.98 38 8.98 C47.36 8.98 46.64 25.02 56 25.02 C65.36 25.02 64.64 19.68 74 19.68"/>
+<circle cx="20" cy="14.32" r="1.42" fill="#3a34aa" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="38" cy="30.38" r="1.42" fill="#3a34aa" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="56" cy="14.32" r="1.42" fill="#3a34aa" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="20" cy="19.68" r="1.42" fill="#db5658" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="38" cy="3.63" r="1.42" fill="#db5658" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="56" cy="19.68" r="1.42" fill="#db5658" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="20" cy="3.63" r="1.42" fill="#5944c5" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="38" cy="19.68" r="1.42" fill="#5944c5" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="56" cy="3.63" r="1.42" fill="#5944c5" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="20" cy="30.38" r="1.42" fill="#bd357e" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="38" cy="14.32" r="1.42" fill="#bd357e" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="56" cy="30.38" r="1.42" fill="#bd357e" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="20" cy="8.98" r="1.42" fill="#7545c9" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="38" cy="25.02" r="1.42" fill="#7545c9" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="56" cy="8.98" r="1.42" fill="#7545c9" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="20" cy="25.02" r="1.42" fill="#9e42b2" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="38" cy="8.98" r="1.42" fill="#9e42b2" stroke="#fcfbf6" stroke-width=".55"/>
+<circle cx="56" cy="25.02" r="1.42" fill="#9e42b2" stroke="#fcfbf6" stroke-width=".55"/>
+</svg>

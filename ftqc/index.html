@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Fault-Tolerant Quantum Computation at Optimal Depth · Lucas Huff</title>
+<meta name="description" content="How extra qubits reduce the number of quantum steps needed to protect an adaptive circuit. A reading guide to the bounds and their Lean proofs.">
+<link rel="canonical" href="https://lucashuff.org/ftqc/">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:title" content="Universal Fault-Tolerant Quantum Computation at Optimal Depth · Lucas Huff">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lucashuff.org/ftqc/">
+<meta property="og:description" content="How extra qubits reduce the number of quantum steps needed to protect an adaptive circuit. A reading guide to the bounds and their Lean proofs.">
+<meta name="citation_title" content="Universal Fault-Tolerant Quantum Computation at Optimal Depth">
+<meta name="citation_author" content="Huff, Lucas">
+<meta name="citation_publication_date" content="2027/01/01">
+<meta name="citation_pdf_url" content="https://lucashuff.org/ftqc/UniversalFTQC-v1.0.0.pdf">
+<link rel="icon" type="image/svg+xml" href="../art/mark.svg">
+<script defer src="../citation.js"></script>
+</head>
+<body class="ftqc">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="../index.html"><img src="../art/mark.svg" alt="" width="40" height="40">Lucas Huff</a>
+  <nav aria-label="Main">
+    <a href="../index.html#papers">Preprints</a>
+    <a href="../contact/index.html">Contact</a>
+    <a href="https://github.com/lucashuff/dscdl-quantum"><img src="../art/github.svg" class="res-github" alt="">GitHub</a>
+  </nav>
+</header>
+<main id="main" class="paper">
+  <article>
+    <p class="label"><img width="66" height="30" class="motif" src="../art/ftqc.svg" alt="">Fault tolerance &nbsp;·&nbsp; Preprint</p>
+    <h1>Universal Fault-Tolerant Quantum Computation at Optimal Depth</h1>
+    <p class="meta">Lucas Huff · <time datetime="2027-01-01">1 January 2027</time> · v1.0.0</p>
+    <div class="links">
+      <a class="primary" href="UniversalFTQC-v1.0.0.pdf">Read PDF · 69 pages</a>
+      <a href="https://hexagonmath.org/2701.00809v1">Hexagon</a>
+      <a href="#guide">Proof guide</a>
+      <a href="#lean">Check in <img src="../art/lean.svg" class="res-lean" alt="Lean"></a>
+      <a href="#cite">Cite</a>
+    </div>
+    <p class="dek">Suppose the last measurement tells you which triples of qubits need a Toffoli gate next. How many quantum steps does it take to run all those gates in parallel while protecting the computation from errors?</p>
+    <div class="result">
+      <table>
+        <caption>Optimal online simulation of <i>d</i> layers on <i>L</i> logical qubits</caption>
+        <thead><tr><th scope="col">Physical qubits</th><th scope="col">Quantum depth</th></tr></thead>
+        <tbody>
+          <tr><td>Θ(<i>L</i>)</td><td>Θ(<i>d</i> log <i>L</i>)</td></tr>
+          <tr><td>Θ(<i>L</i> log <i>L</i>)</td><td>Θ(<i>d</i>)</td></tr>
+        </tbody>
+      </table>
+      <p>With a constant number of physical qubits per logical qubit, the worst-case depth per layer grows logarithmically. A logarithmic number of qubits per logical qubit brings that depth down to a constant.</p>
+    </div>
+    <p>The network has bounded degree but can have long links. The construction tolerates coherent faults of weight up to a sufficiently small constant fraction of the physical width at each step. The model assumes encoded input, a fixed ideal decoder and instantaneous reliable classical control.</p>
+    <details class="abstract">
+      <summary>Full abstract</summary>
+      <p>We determine the optimal worst-case quantum depth of online universal fault-tolerant computation on a fixed graph of bounded degree. For <i>L</i> logical qubits and Θ(<i>Lr</i>) physical qubits, the depth of <i>d</i> adaptive Clifford+T layers is Θ(<i>d</i>⌈(1 + ⌊log<sub>2</sub> <i>L</i>⌋)/<i>r</i>⌉). The simulation is exact at every public prefix under coherent adversarial faults of weight at most a constant fraction of the physical width at each step. The graph is independent of the circuit and its depth. We assume encoded input, fixed ideal decoding and instantaneous reliable classical control.</p>
+      <p>Even with the entire circuit given in advance, exact simulation of its final channel requires Ω(<i>dL</i> log <i>L</i>) physical qubit-layers in the worst case. At any fixed normalized Choi trace distance 0 ≤ ε &lt; 1, permutations of the computational basis alone require Ω<sub>ε</sub>(min{<i>dL</i> log <i>L</i>, <i>L</i>2<sup><i>L</i></sup>}) qubit-layers for sufficiently large <i>L</i>. Lean proofs establish these bounds.</p>
+    </details>
+    <section id="guide" aria-labelledby="guide-title">
+      <p class="kicker">Reading guide</p>
+      <h2 id="guide-title">How extra qubits save quantum steps</h2>
+      <ol class="path" role="list">
+        <li>
+          <span class="stop" aria-hidden="true">01</span>
+          <div class="station">
+            <a class="page" href="UniversalFTQC-v1.0.0.pdf#page=2"><span>Section 1.1 · Theorem A</span><span class="folio">PDF · p. 2</span></a>
+            <h3>Fix the processor before the program</h3>
+            <p>The graph, input encoding and decoder are chosen before the circuit or even its length is known. After each layer, the processor must return the correct public outcomes so that the next request can depend on them.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">02</span>
+          <div class="station">
+            <a class="page" href="UniversalFTQC-v1.0.0.pdf#page=4"><span>Section 2 · Theorems B and C</span><span class="folio">PDF · p. 4</span></a>
+            <h3>Count the possible pairings</h3>
+            <p>A single layer of controlled-NOT gates can pair <i>m</i> control wires with <i>m</i> target wires in <i>m</i>! ways. On a fixed graph of bounded degree, one physical step can record only a bounded number of bits per qubit. Even a noiseless processor needs enough steps to distinguish those pairings.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">03</span>
+          <div class="station">
+            <a class="page" href="UniversalFTQC-v1.0.0.pdf#page=10"><span>Sections 4–5</span><span class="folio">PDF · p. 10</span></a>
+            <h3>Protect a whole route at once</h3>
+            <p>If each row of a routing network had its own code, the adversary could spend the entire fault budget on one row. Instead, one code protects a segment of the route. Sparse equations check the transitions together.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">04</span>
+          <div class="station">
+            <a class="page" href="UniversalFTQC-v1.0.0.pdf#page=54"><span>Section 15 · Theorem E</span><span class="folio">PDF · p. 54</span></a>
+            <h3>What if the entire circuit is known?</h3>
+            <p>Applying the same matching twice undoes it. A processor asked only for the final channel could skip both layers. Interleaving the matchings with Hadamard and T gates makes the full list recoverable from the final channel alone.</p>
+          </div>
+        </li>
+        <li>
+          <span class="stop" aria-hidden="true">05</span>
+          <div class="station">
+            <a class="page" href="UniversalFTQC-v1.0.0.pdf#page=64"><span>Section 20.1 · Corollary F★</span><span class="folio">PDF · p. 64</span></a>
+            <h3>Allow a fixed error</h3>
+            <p>Even permutations of the computational basis force a large cost. At any fixed normalized Choi trace distance below one, the lower bound on physical qubit-layers grows as <i>dL</i> log <i>L</i> until it reaches the scale <i>L</i>2<sup><i>L</i></sup>, for sufficiently large <i>L</i>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <div class="resources">
+      <section id="lean" aria-labelledby="lean-title">
+        <div class="lean-heading">
+          <h2 id="lean-title">Check the proof in Lean</h2>
+          <span class="turnstile" aria-hidden="true">⊢</span>
+        </div>
+        <p>The library contains 110 modules. A supplementary file connects the bounds to the final output of a physical program. <a href="UniversalFTQC-v1.0.0.pdf#page=67">Appendix B</a> distinguishes the formal proofs from the additional arguments in the paper.</p>
+        <ul class="theorems" role="list">
+          <li><span>Fixed processor</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/UniversalFTQC-v1.0.0/UniversalFTQC/proof/lean/FTQCParallel/Unified.lean#L21"><code>Unified.installed</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Optimal online depth</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/UniversalFTQC-v1.0.0/UniversalFTQC/proof/lean/FTQCParallel/Online.lean#L571"><code>Online.optimal_online</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Exact final channel</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/UniversalFTQC-v1.0.0/UniversalFTQC/proof/lean/FTQCParallel/Offline.lean#L741"><code>Offline.all_depths</code> <span aria-hidden="true">↗</span></a></li>
+          <li><span>Fixed-error bound</span><a href="https://github.com/lucashuff/dscdl-quantum/blob/UniversalFTQC-v1.0.0/UniversalFTQC/proof/lean/BridgeAudit.lean#L202"><code>Monograph.trace_saturation</code> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="reports"><a href="https://github.com/lucashuff/dscdl-quantum/blob/UniversalFTQC-v1.0.0/UniversalFTQC/proof/Verification.md">Build and axiom report</a> <span>· 5,740 audit entries</span></p>
+        <div class="manuals">
+          <a href="https://github.com/lucashuff/dscdl-quantum/blob/UniversalFTQC-v1.0.0/UniversalFTQC/Claims.md">Theorem guide</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/blob/UniversalFTQC-v1.0.0/UniversalFTQC/proof/lean/README.md">Rebuild guide</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/UniversalFTQC-v1.0.0"><img src="../art/github-white.svg" class="res-github-white" alt="">Signed release v1.0.0</a>
+        </div>
+        <details class="rebuild">
+          <summary>Run the checks locally <span class="version">Lean 4.35.0</span></summary>
+          <p>Extract <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/UniversalFTQC-v1.0.0/UniversalFTQC-v1.0.0.zip">UniversalFTQC-v1.0.0.zip</a>. With Git and Lean 4.35.0 installed, start in the UniversalFTQC directory. The rebuild guide includes an optional Mathlib cache step.</p>
+          <pre><code>cd proof/lean
+lake build
+lake env lean Audit.lean
+lake env lean BridgeAudit.lean</code></pre>
+          <p>The <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/UniversalFTQC-v1.0.0/UniversalFTQC-v1.0.0.zip.sha256">SHA-256 checksum</a> and <a href="https://github.com/lucashuff/dscdl-quantum/releases/download/UniversalFTQC-v1.0.0/UniversalFTQC-v1.0.0.zip.ots">OpenTimestamps receipt</a> apply to this release ZIP. GitHub’s automatic source archives have different hashes.</p>
+        </details>
+      </section>
+      <section id="cite" aria-label="Citation">
+        <div class="cite-actions">
+          <button type="button" id="copy-citation" hidden><span class="copy-icon" aria-hidden="true"></span><span id="copy-label">Copy this citation</span></button>
+          <a href="UniversalFTQC-v1.0.0.bib" download>Download BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
+        <p role="status" id="copy-status"></p>
+        <textarea id="citation" readonly rows="4" aria-label="Plain text citation">Huff, Lucas. “Universal Fault-Tolerant Quantum Computation at Optimal Depth.” Hexagon 2701.00809v1, 1 January 2027. https://hexagonmath.org/2701.00809v1</textarea>
+      </section>
+      <details class="disclosure">
+        <summary><span class="statement-icon" aria-hidden="true"></span>Author contributions and AI use</summary>
+        <p>Lucas Huff directed the research. OpenAI models assisted with mathematical development, proof review, Lean formalization, computational verification, literature checks and manuscript preparation. The accompanying verification report specifies the scope of the machine-checked results.</p>
+        <p><a href="UniversalFTQC-v1.0.0.pdf#page=67">Statement in the paper</a></p>
+      </details>
+      <p class="rights">Manuscript licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br>
+        <a href="https://github.com/lucashuff/dscdl-quantum/blob/UniversalFTQC-v1.0.0/UniversalFTQC/NOTICE.md">Package notices</a></p>
+    </div>
+    <a class="back" href="../index.html#papers">← All preprints</a>
+  </article>
+</main>
+<footer>
+  <a href="https://github.com/lucashuff"><img src="../art/github.svg" class="res-github" alt="">Lucas Huff</a>
+  <a href="#main">Back to top ↑</a>
+</footer>
+</body>
+</html>

@@ -294,6 +294,91 @@ pre { padding: .88rem 1.14rem; color: #c6fcf1; background: #08212a; border-left:
   .path { --dot: 1.75rem; }
   .station { padding-top: .06rem; }
 }
+/* Equalize the visible artwork inside the four different SVG viewports. */
+.byline .motif { height: auto; aspect-ratio: 76 / 34; }
+.ftqc .byline .motif { transform: scale(1.025); }
+.activation .byline .motif { transform: translateX(-.55%) scale(1.525); }
+.pptgame .byline .motif { transform: scale(1.15); }
+
+/* Fault tolerance */
+.ftqc { --accent: #653aa1; --end: #923464; }
+.ftqc .byline, .ftqc .label { color: var(--accent); }
+.ftqc .path { --line: #7552bb; }
+.ftqc .path li:nth-child(2) { --line: #8745ae; }
+.ftqc .path li:nth-child(3) { --line: #9b3c9e; }
+.ftqc .path li:nth-child(4) { --line: #a8387a; }
+.ftqc .result { border-color: #8056b6; background: #f2eef8; }
+.ftqc table { width: 100%; border-collapse: collapse; color: #432570; font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+.ftqc caption, .ftqc th { text-align: left; font: 600 .94rem/1.45 var(--sans); }
+.ftqc caption { padding-bottom: .9rem; color: var(--ink); }
+.ftqc th, .ftqc td { width: 50%; padding: .4rem 0; border-bottom: 1px solid #d5cbe5; }
+.ftqc th { color: var(--accent); font-size: .85rem; }
+.ftqc .theorems code { overflow-wrap: anywhere; }
+@media (max-width: 35rem) {
+  .paper .links:has(a[href*="hexagonmath.org"]) { display: grid; grid-template-columns: 1fr 1fr; text-align: center; gap: .68rem .55rem; }
+  .paper .links:has(a[href*="hexagonmath.org"]) .primary { grid-column: 1 / -1; box-sizing: border-box; }
+  .ftqc th { font-size: .79rem; }
+}
+@media (max-width: 23.25rem) {
+  .item .byline .motif { display: block; }
+  .item .byline time { width: 100%; }
+}
+/* Resource links. In each row, move from the darkest shade to the lightest. */
+:root {
+  --icon-paper: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2020%2020%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.65%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%202h8l4%204v12H4z%20M11.5%202v4.5H16%20M7%2010.5h6%20M7%2014h4%22/%3E%3C/svg%3E");
+  --icon-hex: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2020%2020%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.65%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M10%201.8%2017.1%205.9v8.2L10%2018.2l-7.1-4.1V5.9z%22/%3E%3C/svg%3E");
+  --icon-book: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2020%2020%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.65%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M10%205Q6.6%202.5%201.6%203.5v12.2Q6.6%2014.7%2010%2017q3.4-2.3%208.4-1.3V3.5Q13.4%202.5%2010%205v12%22/%3E%3C/svg%3E");
+  --icon-quote: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2020%2020%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.65%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8.2%204.2H2.5v6h3c0%202.3-.9%203.7-2.6%204.6l1%201.4c3-1.3%204.3-3.8%204.3-7z%20M17.5%204.2h-5.7v6h3c0%202.3-.9%203.7-2.6%204.6l1%201.4c3-1.3%204.3-3.8%204.3-7z%22/%3E%3C/svg%3E");
+}
+.ftqc { --shade1:#31134f; --shade2:#47236e; --shade3:#5d338d; --shade4:#7343ac; --shade5:#8953cb; --on-ink:#e4cfff; }
+.activation { --shade1:#023333; --shade2:#044643; --shade3:#055953; --shade4:#066c63; --shade5:#087f73; --on-ink:#9de6dd; }
+.capacity { --shade1:#082b53; --shade2:#123d6c; --shade3:#1d5084; --shade4:#28629d; --shade5:#3274b6; --on-ink:#b5dafa; }
+.pptgame { --shade1:#4e190c; --shade2:#6b2513; --shade3:#88311a; --shade4:#a43d21; --shade5:#c14928; --on-ink:#ffc7b3; }
+.res-github, .res-github-white, .res-arxiv {
+  display:inline-block; width:1.05em; height:auto; vertical-align:-.16em; margin-right:.38em;
+}
+.res-arxiv { width:.82em; vertical-align:-.21em; }
+.res-lean { display:inline-block; width:3.34em; height:auto; margin:0 -.22em; vertical-align:middle; }
+.item .res-lean { margin-right:-.44em; }
+:is(.item, .paper) .links { column-gap:clamp(1rem, 2.15vw, 1.75rem); }
+:is(.item, .paper) .links a {
+  display:inline-flex; align-items:center; gap:.36em; white-space:nowrap;
+  color:var(--shade1); text-decoration-color:currentColor;
+}
+.item .links .res-github { margin-right:0; }
+:is(.item, .paper) .links a:nth-child(2) { color:var(--shade2); }
+:is(.item, .paper) .links a:nth-child(3) { color:var(--shade3); }
+:is(.item, .paper) .links a:nth-child(4) { color:var(--shade4); }
+:is(.item, .paper) .links a:last-child { color:var(--shade5); }
+.paper .links .primary { background:var(--shade1); color:white; justify-content:center; }
+.paper .links .primary:hover { background:var(--shade3); }
+:is(.item, .paper) .links a[href*="hexagonmath.org/"] { --glyph:var(--icon-hex); }
+.item .links a:first-child, .paper .links a[href="#guide"] { --glyph:var(--icon-book); }
+.paper .links a[href="#cite"] { --glyph:var(--icon-quote); }
+.links a[href$=".pdf"], .folio, .disclosure a[href*=".pdf#"] { --glyph:var(--icon-paper); }
+:is(.item, .paper) .links a:not(:has(img))::before, .folio::before, .disclosure a[href*=".pdf#"]::before {
+  content:""; display:inline-block; width:1.08em; height:1.08em; flex:none; background-color:currentColor;
+  -webkit-mask:var(--glyph) center / contain no-repeat; mask:var(--glyph) center / contain no-repeat;
+}
+.folio::before, .disclosure a[href*=".pdf#"]::before { margin-right:.25em; vertical-align:-.19em; }
+.paper .folio { color:var(--shade4); }
+.paper :is(.abstract summary, .rights a, .back, .cite-actions a, .disclosure a, .result a, article > p > a) { color:var(--shade4); text-decoration-color:currentColor; }
+.paper #copy-citation { background:var(--shade2); }
+.paper #copy-citation:hover { background:var(--shade4); }
+.paper #lean a, .paper .turnstile { color:var(--on-ink); }
+.paper #lean a:hover, .paper #lean a:focus-visible { color:white; }
+@media (max-width: 48rem) {
+  :is(.item, .paper) .links { column-gap:1.1rem; row-gap:.85rem; }
+}
+@media (max-width: 35rem) {
+  .paper .links a { justify-content:center; }
+  .item .links { gap:.9rem 1.15rem; }
+  .mast nav { column-gap:.83rem; }
+}
+@media (max-width: 24rem) {
+  .item .links { gap:.82rem .83rem; }
+  .mast nav { column-gap:.68rem; }
+}
 @media print {
   #copy-citation, .turnstile { display:none; }
   #lean, #lean a, .reports span, .lean-heading h2, .rebuild summary, .version { color:black; background:white; }

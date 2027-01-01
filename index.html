@@ -20,7 +20,7 @@
   <nav aria-label="Main">
     <a href="index.html#papers">Preprints</a>
     <a href="contact/index.html">Contact</a>
-    <a href="https://github.com/lucashuff/dscdl-quantum">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/lucashuff/dscdl-quantum"><img src="art/github.svg" class="res-github" alt="">GitHub</a>
   </nav>
 </header>
 <main id="main">
@@ -33,17 +33,32 @@
   </section>
 
   <section id="papers" aria-labelledby="research">
-    <div class="rule"><h2 id="research">Research preprints</h2><a href="https://github.com/lucashuff/dscdl-quantum/releases">All releases <span aria-hidden="true">↗</span></a></div>
+    <div class="rule"><h2 id="research">Research preprints</h2><a href="https://github.com/lucashuff/dscdl-quantum/releases"><img src="art/github.svg" class="res-github" alt="">All releases</a></div>
+    <article class="item ftqc">
+      <div class="byline"><img class="motif" width="76" height="34" src="art/ftqc.svg" alt=""><span>Fault tolerance</span><time datetime="2027-01-01">1 January 2027</time></div>
+      <div>
+        <h3><a href="ftqc/index.html">Universal Fault-Tolerant Quantum Computation at Optimal Depth</a></h3>
+        <p>Can a quantum computer correct errors without slowing down as circuits grow wider? On a fixed network of bounded degree, logarithmic space overhead lets each logical layer run in a constant number of quantum steps.</p>
+        <div class="links">
+          <a href="ftqc/index.html">Proof guide</a>
+          <a href="ftqc/UniversalFTQC-v1.0.0.pdf">PDF · 69 pages</a>
+          <a href="https://hexagonmath.org/2701.00809v1">Hexagon</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/tree/UniversalFTQC-v1.0.0/UniversalFTQC/proof/lean"><img src="art/lean.svg" class="res-lean" alt="Lean"> source</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/UniversalFTQC-v1.0.0" aria-label="GitHub release v1.0.0"><img src="art/github.svg" class="res-github" alt="">v1.0.0</a>
+        </div>
+      </div>
+    </article>
     <article class="item activation">
       <div class="byline"><img class="motif" width="76" height="34" src="art/fold.svg" alt=""><span>Gaussian channels</span><time datetime="2026-12-21">Revised 21 December 2026</time></div>
       <div>
         <h3><a href="superactivation/index.html">Universal Superactivation of Gaussian Channels with the Smith–Smolin–Yard Channel</a></h3>
         <p>Two channels that cannot carry quantum information on their own can do so together. Which partners work with the same fixed channel? The answer includes noisy amplifiers and additive noise at every positive photon budget.</p>
         <div class="links">
-          <a href="superactivation/index.html">Proof guide <span aria-hidden="true">→</span></a>
+          <a href="superactivation/index.html">Proof guide</a>
           <a href="superactivation/GaussianActivation-v1.1.0.pdf">PDF · 43 pages</a>
-          <a href="https://github.com/lucashuff/dscdl-quantum/tree/GaussianActivation-v1.1.0/GaussianActivation/lean">Lean source <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/GaussianActivation-v1.1.0">v1.1.0 <span aria-hidden="true">↗</span></a>
+          <a href="https://hexagonmath.org/2612.05787v1">Hexagon</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/tree/GaussianActivation-v1.1.0/GaussianActivation/lean"><img src="art/lean.svg" class="res-lean" alt="Lean"> source</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/GaussianActivation-v1.1.0" aria-label="GitHub release v1.1.0"><img src="art/github.svg" class="res-github" alt="">v1.1.0</a>
         </div>
       </div>
     </article>
@@ -53,9 +68,10 @@
         <h3><a href="capacity/index.html">Exact Quantum Capacity of the Qubit Depolarizing Channel at Low Noise</a></h3>
         <p>Can a longer code transmit more quantum information per use? When the total Pauli error probability is at most 1/200 (0.5%), no code of any length beats the hashing rate.</p>
         <div class="links">
-          <a href="capacity/index.html">Proof guide <span aria-hidden="true">→</span></a>
+          <a href="capacity/index.html">Proof guide</a>
           <a href="capacity/UnitaryCapacity-v1.0.1.pdf">PDF · 47 pages</a>
-          <a href="https://github.com/lucashuff/dscdl-quantum/tree/UnitaryCapacity-v1.0.1/UnitaryCapacity/lean">Lean source <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/tree/UnitaryCapacity-v1.0.1/UnitaryCapacity/lean"><img src="art/lean.svg" class="res-lean" alt="Lean"> source</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/UnitaryCapacity-v1.0.1" aria-label="GitHub release v1.0.1"><img src="art/github.svg" class="res-github" alt="">v1.0.1</a>
         </div>
       </div>
     </article>
@@ -65,9 +81,11 @@
         <h3><a href="pptgame/index.html">Quantum Pseudo-Telepathy with Bound Entanglement</a></h3>
         <p>Two players each choose a position from a list. They win if their choices differ. An optimal classical strategy loses on exactly one pair of lists. With bound entanglement, the players can avoid even that last loss.</p>
         <div class="links">
-          <a href="pptgame/index.html">Proof guide <span aria-hidden="true">→</span></a>
+          <a href="pptgame/index.html">Proof guide</a>
           <a href="pptgame/PPTGame-v1.0.1.pdf">PDF · 21 pages</a>
-          <a href="https://github.com/lucashuff/dscdl-quantum/tree/PPTGame-v1.0.1/PPTGame/lean">Lean source <span aria-hidden="true">↗</span></a>
+          <a href="https://hexagonmath.org/2612.02235v1">Hexagon</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/tree/PPTGame-v1.0.1/PPTGame/lean"><img src="art/lean.svg" class="res-lean" alt="Lean"> source</a>
+          <a href="https://github.com/lucashuff/dscdl-quantum/releases/tag/PPTGame-v1.0.1" aria-label="GitHub release v1.0.1"><img src="art/github.svg" class="res-github" alt="">v1.0.1</a>
         </div>
       </div>
     </article>
@@ -78,7 +96,7 @@
   </section>
 </main>
 <footer>
-  <a href="https://github.com/lucashuff">Lucas Huff</a>
+  <a href="https://github.com/lucashuff"><img src="art/github.svg" class="res-github" alt="">Lucas Huff</a>
   <a href="#main">Back to top ↑</a>
 </footer>
 </body>
